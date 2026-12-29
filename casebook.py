@@ -52,7 +52,7 @@ def run():
             "payments": {"before": before, "after": after}}
 
 
-def server(port, reports):
+def server(port, reports, bind="127.0.0.1"):
     """Serve only the bundled demo data. No file paths or user input are evaluated."""
     routes = {"/v1/" + key: data for key, data in reports.items()}
     routes["/health"] = {"status": "ok"}
@@ -73,7 +73,7 @@ def server(port, reports):
         def log_message(self, *args):
             pass
 
-    return ThreadingHTTPServer(("127.0.0.1", port), ReadOnly)
+    return ThreadingHTTPServer((bind, port), ReadOnly)
 
 
 def main():
@@ -83,14 +83,19 @@ def main():
     mode.add_argument("--verify", action="store_true", help="compare public API pages")
     mode.add_argument("--json", action="store_true", help="print full report")
     parser.add_argument("--port", type=int, default=8765)
+    parser.add_argument("--container", action="store_true",
+                        help="listen inside the container network, publish on host loopback only")
     args = parser.parse_args()
+    if args.container and not args.serve:
+        parser.error("--container requires --serve")
     if args.verify:
         print(json.dumps(pipe.verify(), indent=2))
         return
     reports = run()
     if args.serve:
-        with server(args.port, reports) as http:
-            print(f"Demo listening at http://127.0.0.1:{http.server_port}/", flush=True)
+        bind = "0.0.0.0" if args.container else "127.0.0.1"
+        with server(args.port, reports, bind) as http:
+            print(f"Demo listening at http://{bind}:{http.server_port}/", flush=True)
             try:
                 http.serve_forever()
             except KeyboardInterrupt:

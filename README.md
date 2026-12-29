@@ -8,6 +8,10 @@ I built a small Python backend to answer a practical question. After an import s
 
 ![One time reversal. A timestamp-only cursor would skip two Bitcoin blocks containing 2,795 transactions.](cursor.svg)
 
+[![Backend checks](https://github.com/PanDevWeb3/python-backend-casebook/actions/workflows/ci.yml/badge.svg)](https://github.com/PanDevWeb3/python-backend-casebook/actions/workflows/ci.yml) · [Run with Docker](HANDOFF.md) · [Check all API responses](verify_api.py)
+
+**For a reviewer with five minutes** — start the read-only API and run the [acceptance checks](HANDOFF.md). Compare the fault replay with the recovered import. The checks also show how a missing route and an unsupported write behave.
+
 ## Review the work
 
 | Case | What I implemented | Evidence |
@@ -21,7 +25,7 @@ The Bitcoin snapshot is historical public data. I injected the ingestion fault l
 
 ## Run it in a minute
 
-From the repository root, use Python 3.10+ with SQLite 3.25+ and the standard library. I ran the suite on Python 3.12. No credentials or third-party packages are required.
+From the repository root, use Python 3.10+ with SQLite 3.25+ and the standard library. The CI matrix runs on Python 3.10, 3.12 and 3.13. No credentials or third-party packages are required.
 
 ```sh
 python casebook.py
@@ -46,7 +50,7 @@ Each run creates a temporary SQLite file, closes it after three pages, reopens i
 python casebook.py --serve
 ```
 
-Open [the local index](http://127.0.0.1:8765/) after starting the server. Use `--port 8766` if needed. Stop it with Ctrl+C. The read-only server runs the exercise once at startup and serves the resulting JSON on loopback.
+Open [the local index](http://127.0.0.1:8765/) after starting the server. Use `--port 8766` if needed. Stop it with Ctrl+C. The server computes one fixed snapshot at startup and binds to loopback by default. The Docker image uses a separate container bind with a loopback-only host port.
 
 | GET path | Response |
 | --- | --- |
