@@ -1,0 +1,48 @@
+name: Backend checks
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ['3.10', '3.12', '3.13']
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - run: python -m unittest -v
+      - name: Reproduce the recorded output
+        run: |
+          python casebook.py --json > /tmp/replay.json
+          python -c "import json, sys; sys.exit(json.load(open('/tmp/replay.json')) != json.load(open('report.json')))"
+  container:
+    needs: tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 7
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Build and run the offline demo
+        run: |
+          docker build -t casebook:ci .
+          docker run -d --name casebook --read-only --tmpfs /tmp:rw,noexec,nosuid,size=16m -p 127.0.0.1:8765:8765 casebook:ci
+      - name: Compare API responses with the reference and check errors
+        run: python3 verify_api.py --wait 25
+      - name: Show server status and remove the test container
+        if: always()
+        run: |
+          docker logs casebook || true
+          docker rm -f casebook || true
