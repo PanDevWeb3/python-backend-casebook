@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="445" viewBox="0 0 1200 445" role="img" aria-labelledby="title desc">
+  <title id="title">One time reversal hides two blocks</title>
+  <desc id="desc">A time-only import would skip Bitcoin blocks 839972 and 839973 because their timestamps both fall below block 839971. Those two blocks contain 2795 transactions.</desc>
+  <rect width="1200" height="445" rx="22" fill="#151831"/>
+  <g font-family="Segoe UI,Arial,sans-serif" fill="#f8f9ff">
+    <text x="52" y="61" font-size="22" font-weight="700" fill="#ccf679">PyFeed Lab</text>
+    <text x="1143" y="61" font-size="18" font-family="monospace" text-anchor="end" fill="#c8ccdf">BITCOIN   /   19 APR 2024   /   UTC</text>
+    <path d="M52 86 H1146" stroke="#4a506e"/>
+    <text x="49" y="157" font-size="44" font-weight="700">One clock reversal.</text>
+    <text x="49" y="214" font-size="44" font-weight="700" fill="#cebfff">Two blocks missed.</text>
+    <text x="51" y="274" font-size="23" fill="#d5d9f0">A timestamp filter would drop</text>
+    <text x="51" y="308" font-size="23" fill="#d5d9f0">2,795 transactions in this sample.</text>
+    <text x="51" y="389" font-size="18" font-family="monospace" fill="#b8c0dc">PYTHON   /   SQLITE   /   API</text>
+    <path d="M480 146 H1135" stroke="#a5b0d8" stroke-dasharray="7 7" stroke-width="2"/>
+    <text x="1135" y="131" fill="#d5d9f0" text-anchor="end" font-size="19">Time cutoff</text>
+    <polyline points="526,146 767,334.1 1008,263.8" stroke-linejoin="round" stroke="#bcb5ff" fill="none" stroke-width="5"/>
+    <g text-anchor="middle" font-family="monospace">
+      <line x1="526" x2="526" y1="146" y2="369" stroke="#596182" stroke-dasharray="4 5"/>
+      <circle cx="526" cy="146" r="10" fill="#ccf679" stroke="#151831" stroke-width="4"/>
+      <text x="526" y="124" font-size="22" fill="#ccf679">20:22:33</text>
+      <text x="526" y="397" fill="#f8f9ff" font-size="20">#839971</text></g>
+    <g text-anchor="middle" font-family="monospace">
+      <line x1="767" x2="767" y1="334.1" y2="369" stroke="#596182" stroke-dasharray="4 5"/>
+      <circle cx="767" cy="334.1" r="10" fill="#ffb182" stroke="#151831" stroke-width="4"/>
+      <text x="767" y="312.1" font-size="22" fill="#ffb182">20:20:54</text>
+      <text x="767" y="397" fill="#f8f9ff" font-size="20">#839972</text></g>
+    <g text-anchor="middle" font-family="monospace">
+      <line x1="1008" x2="1008" y1="263.8" y2="369" stroke="#596182" stroke-dasharray="4 5"/>
+      <circle cx="1008" cy="263.8" r="10" fill="#ffb182" stroke="#151831" stroke-width="4"/>
+      <text x="1008" y="241.8" font-size="22" fill="#ffb182">20:21:31</text>
+      <text x="1008" y="397" fill="#f8f9ff" font-size="20">#839973</text></g>
+  </g>
+</svg>

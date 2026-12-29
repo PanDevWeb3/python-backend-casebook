@@ -1,0 +1,250 @@
+{
+  "pipeline": {
+    "restart_height": 840000,
+    "repeated_page": "replay",
+    "stored_blocks": 60,
+    "transactions": 226616,
+    "reverse_timestamps": [
+      {
+        "height": 839972,
+        "delta_seconds": -99
+      }
+    ],
+    "timestamp_only": {
+      "skipped_heights": [
+        839972,
+        839973
+      ],
+      "skipped_transactions": 2795
+    },
+    "first_release": true,
+    "second_release": false,
+    "injected_fault": {
+      "rows": 60,
+      "unique_heights": 59,
+      "missing": [
+        840000
+      ],
+      "raw_transactions": 225894,
+      "raw_shortfall": 722,
+      "after_dedup": 223566,
+      "restored_total": 226616
+    }
+  },
+  "webhooks": {
+    "event": "blocks:839970-840029",
+    "jobs_created": 1,
+    "attempts": [
+      {
+        "time": 0,
+        "attempt": 1,
+        "http": 429,
+        "state": "Retry",
+        "wait": 3
+      },
+      {
+        "time": 3,
+        "attempt": 2,
+        "http": 503,
+        "state": "Retry",
+        "wait": 2
+      },
+      {
+        "time": 5,
+        "attempt": 3,
+        "http": 200,
+        "state": "Delivered",
+        "wait": 0
+      }
+    ],
+    "timeout_case": [
+      {
+        "time": 0,
+        "attempt": 1,
+        "http": null,
+        "state": "Review",
+        "wait": 0
+      }
+    ]
+  },
+  "payments": {
+    "before": {
+      "input_rows": 12,
+      "duplicates": 1,
+      "holds": [
+        {
+          "event": "another-net/T08/0",
+          "reason": "Wrong destination or asset",
+          "invoice": "INV-306"
+        },
+        {
+          "event": "base/T04/0",
+          "reason": "Awaiting finality",
+          "invoice": "INV-304"
+        },
+        {
+          "event": "base/T06/0",
+          "reason": "Wrong destination or asset",
+          "invoice": "INV-306"
+        },
+        {
+          "event": "base/T07/0",
+          "reason": "Conflicting copies"
+        },
+        {
+          "event": "base/T09/0",
+          "reason": "Unknown invoice",
+          "invoice": "INV-999"
+        }
+      ],
+      "matched": 2,
+      "invoices": [
+        {
+          "invoice": "INV-301",
+          "due": "125",
+          "received": "125",
+          "difference": "0",
+          "status": "Matched",
+          "events": [
+            "base/T01/0"
+          ]
+        },
+        {
+          "invoice": "INV-302",
+          "due": "80",
+          "received": "80",
+          "difference": "0",
+          "status": "Matched",
+          "events": [
+            "base/T02/0",
+            "base/T02/1"
+          ]
+        },
+        {
+          "invoice": "INV-303",
+          "due": "200",
+          "received": "185",
+          "difference": "-15",
+          "status": "Short",
+          "events": [
+            "base/T03/0"
+          ]
+        },
+        {
+          "invoice": "INV-304",
+          "due": "90",
+          "received": "0",
+          "difference": "-90",
+          "status": "Absent",
+          "events": []
+        },
+        {
+          "invoice": "INV-305",
+          "due": "45",
+          "received": "45.000001",
+          "difference": "0.000001",
+          "status": "Excess",
+          "events": [
+            "base/T05/0"
+          ]
+        },
+        {
+          "invoice": "INV-306",
+          "due": "60",
+          "received": "0",
+          "difference": "-60",
+          "status": "Absent",
+          "events": []
+        }
+      ]
+    },
+    "after": {
+      "input_rows": 13,
+      "duplicates": 1,
+      "holds": [
+        {
+          "event": "another-net/T08/0",
+          "reason": "Wrong destination or asset",
+          "invoice": "INV-306"
+        },
+        {
+          "event": "base/T06/0",
+          "reason": "Wrong destination or asset",
+          "invoice": "INV-306"
+        },
+        {
+          "event": "base/T07/0",
+          "reason": "Conflicting copies"
+        },
+        {
+          "event": "base/T09/0",
+          "reason": "Unknown invoice",
+          "invoice": "INV-999"
+        }
+      ],
+      "matched": 4,
+      "invoices": [
+        {
+          "invoice": "INV-301",
+          "due": "125",
+          "received": "125",
+          "difference": "0",
+          "status": "Matched",
+          "events": [
+            "base/T01/0"
+          ]
+        },
+        {
+          "invoice": "INV-302",
+          "due": "80",
+          "received": "80",
+          "difference": "0",
+          "status": "Matched",
+          "events": [
+            "base/T02/0",
+            "base/T02/1"
+          ]
+        },
+        {
+          "invoice": "INV-303",
+          "due": "200",
+          "received": "200",
+          "difference": "0",
+          "status": "Matched",
+          "events": [
+            "base/T03/0",
+            "base/T10/0"
+          ]
+        },
+        {
+          "invoice": "INV-304",
+          "due": "90",
+          "received": "90",
+          "difference": "0",
+          "status": "Matched",
+          "events": [
+            "base/T04/0"
+          ]
+        },
+        {
+          "invoice": "INV-305",
+          "due": "45",
+          "received": "45.000001",
+          "difference": "0.000001",
+          "status": "Excess",
+          "events": [
+            "base/T05/0"
+          ]
+        },
+        {
+          "invoice": "INV-306",
+          "due": "60",
+          "received": "0",
+          "difference": "-60",
+          "status": "Absent",
+          "events": []
+        }
+      ]
+    }
+  }
+}

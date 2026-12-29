@@ -1,0 +1,168 @@
+{
+  "invoices": [
+    {
+      "invoice": "INV-301",
+      "chain": "base",
+      "token": "demo-usdc",
+      "recipient": "shop",
+      "amount": "125"
+    },
+    {
+      "invoice": "INV-302",
+      "chain": "base",
+      "token": "demo-usdc",
+      "recipient": "shop",
+      "amount": "80"
+    },
+    {
+      "invoice": "INV-303",
+      "chain": "base",
+      "token": "demo-usdc",
+      "recipient": "shop",
+      "amount": "200"
+    },
+    {
+      "invoice": "INV-304",
+      "chain": "base",
+      "token": "demo-usdc",
+      "recipient": "shop",
+      "amount": "90"
+    },
+    {
+      "invoice": "INV-305",
+      "chain": "base",
+      "token": "demo-usdc",
+      "recipient": "shop",
+      "amount": "45"
+    },
+    {
+      "invoice": "INV-306",
+      "chain": "base",
+      "token": "demo-usdc",
+      "recipient": "shop",
+      "amount": "60"
+    }
+  ],
+  "transfers": [
+    {
+      "invoice": "INV-301",
+      "chain": "base",
+      "token": "demo-usdc",
+      "recipient": "shop",
+      "amount": "125",
+      "tx": "T01",
+      "log": 0,
+      "final": true
+    },
+    {
+      "invoice": "INV-301",
+      "chain": "base",
+      "token": "demo-usdc",
+      "recipient": "shop",
+      "amount": "125",
+      "tx": "T01",
+      "log": 0,
+      "final": true
+    },
+    {
+      "invoice": "INV-302",
+      "chain": "base",
+      "token": "demo-usdc",
+      "recipient": "shop",
+      "amount": "30",
+      "tx": "T02",
+      "log": 0,
+      "final": true
+    },
+    {
+      "invoice": "INV-302",
+      "chain": "base",
+      "token": "demo-usdc",
+      "recipient": "shop",
+      "amount": "50",
+      "tx": "T02",
+      "log": 1,
+      "final": true
+    },
+    {
+      "invoice": "INV-303",
+      "chain": "base",
+      "token": "demo-usdc",
+      "recipient": "shop",
+      "amount": "185",
+      "tx": "T03",
+      "log": 0,
+      "final": true
+    },
+    {
+      "invoice": "INV-304",
+      "chain": "base",
+      "token": "demo-usdc",
+      "recipient": "shop",
+      "amount": "90",
+      "tx": "T04",
+      "log": 0,
+      "final": false
+    },
+    {
+      "invoice": "INV-305",
+      "chain": "base",
+      "token": "demo-usdc",
+      "recipient": "shop",
+      "amount": "45.000001",
+      "tx": "T05",
+      "log": 0,
+      "final": true
+    },
+    {
+      "invoice": "INV-306",
+      "chain": "base",
+      "token": "demo-usdc",
+      "recipient": "other",
+      "amount": "60",
+      "tx": "T06",
+      "log": 0,
+      "final": true
+    },
+    {
+      "invoice": "INV-306",
+      "chain": "base",
+      "token": "demo-usdc",
+      "recipient": "shop",
+      "amount": "60",
+      "tx": "T07",
+      "log": 0,
+      "final": true
+    },
+    {
+      "invoice": "INV-306",
+      "chain": "base",
+      "token": "demo-usdc",
+      "recipient": "shop",
+      "amount": "55",
+      "tx": "T07",
+      "log": 0,
+      "final": true
+    },
+    {
+      "invoice": "INV-306",
+      "chain": "another-net",
+      "token": "demo-usdc",
+      "recipient": "shop",
+      "amount": "60",
+      "tx": "T08",
+      "log": 0,
+      "final": true
+    },
+    {
+      "invoice": "INV-999",
+      "chain": "base",
+      "token": "demo-usdc",
+      "recipient": "shop",
+      "amount": "60",
+      "tx": "T09",
+      "log": 0,
+      "final": true
+    }
+  ]
+}
